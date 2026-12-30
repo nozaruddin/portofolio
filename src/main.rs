@@ -1,0 +1,65 @@
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::time::Duration;
+
+const NAMA: &str = "Nozaruddin Andhika";
+const KOTA: &str = "Tegal, Jawa Tengah";
+const TELEPON: &str = "089665046960";
+const WA: &str = "6289665046960";
+
+struct Proyek {
+    judul: &'static str,
+    kategori: &'static str,
+    ringkas: &'static str,
+    detail: &'static str,
+    teknologi: &'static str,
+}
+
+// CONTOH: ganti dengan proyek asli.
+const PROYEK: &[Proyek] = &[
+    Proyek { judul: "Kasir Warteg", kategori: "Web", ringkas: "Catat pesanan dan hitung total.", detail: "Menu, keranjang, dan rekap penjualan harian.", teknologi: "Rust, SQLite" },
+    Proyek { judul: "Katalog UMKM Tegal", kategori: "Web", ringkas: "Etalase produk usaha lokal.", detail: "Pencarian produk dan tombol pesan lewat WhatsApp.", teknologi: "HTML, CSS, JavaScript" },
+    Proyek { judul: "Pengingat Jadwal", kategori: "Aplikasi", ringkas: "Pengingat tugas dari terminal.", detail: "Tambah, tandai selesai, dan simpan ke berkas.", teknologi: "Rust" },
+];
+
+fn kartu() -> String {
+    PROYEK.iter().map(|p| format!(
+        "<details data-k='{}'><summary><h3>{}</h3><p>{}</p></summary><p>{}</p><p class='tek'>{}</p></details>",
+        p.kategori, p.judul, p.ringkas, p.detail, p.teknologi
+    )).collect()
+}
+
+fn halaman() -> String {
+    include_str!("index.html")
+        .replace("{{NAMA}}", NAMA)
+        .replace("{{KOTA}}", KOTA)
+        .replace("{{TELEPON}}", TELEPON)
+        .replace("{{WA}}", WA)
+        .replace("{{PROYEK}}", &kartu())
+}
+
+fn layani(mut s: TcpStream) -> std::io::Result<()> {
+    s.set_read_timeout(Some(Duration::from_secs(5)))?;
+    let mut buf = [0u8; 2048];
+    let n = s.read(&mut buf)?;
+    let (status, isi) = if buf[..n].starts_with(b"GET / ") {
+        ("200 OK", halaman())
+    } else {
+        ("404 Not Found", "<h1>Halaman tidak ditemukan</h1><a href='/'>Kembali</a>".into())
+    };
+    write!(s, "HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{isi}", isi.len())
+}
+
+fn main() -> std::io::Result<()> {
+    let port = std::env::var("PORT").unwrap_or_else(|_| "8080".into());
+    let server = TcpListener::bind(format!("0.0.0.0:{port}"))?;
+    println!("Buka http://localhost:{port}");
+    for s in server.incoming().flatten() {
+        std::thread::spawn(move || {
+            if let Err(e) = layani(s) {
+                eprintln!("{e}");
+            }
+        });
+    }
+    Ok(())
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAMA}} | Portofolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#2457d6;--b:#0e8f9e;--dasar:#0a1533;--kaca:#ffffff14;--garis:#ffffff38}
+.gelap{--a:#3a1c63;--b:#123a52;--dasar:#05070f;--kaca:#ffffff0c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--dasar)}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.6 'Manrope',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,var(--a),transparent 45%),radial-gradient(circle at 85% 35%,var(--b),transparent 40%),radial-gradient(circle at 45% 90%,#a8761f,transparent 40%),var(--dasar)}
+nav,section,footer{max-width:960px;margin:auto;padding:24px}
+nav{display:flex;gap:18px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+a{color:inherit}
+header section,#proyek,#kontak,details{background:var(--kaca);border:1px solid var(--garis);border-radius:24px;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px #ffffff40,0 24px 48px #00000040}
+header section,#proyek,#kontak{width:calc(100% - 32px);margin-bottom:28px}
+header section{padding-block:64px}
+h1{font-size:clamp(2.8rem,11vw,7rem);line-height:.95;margin:0 0 20px;overflow-wrap:anywhere}
+h2{font-size:2rem;margin-top:0}
+h3{margin:0}
+button,.tombol{position:relative;overflow:hidden;font:inherit;font-weight:800;letter-spacing:.02em;cursor:pointer;display:inline-block;text-decoration:none;color:#fff;padding:12px 28px;border-radius:999px;border:1px solid #ffffff55;background:linear-gradient(180deg,#ffffff30,#ffffff0a);box-shadow:inset 0 1px #ffffff66,0 6px 18px #0005;transition:transform .2s,box-shadow .2s}
+.tombol,button[aria-pressed=true]{color:#3a2600;border-color:#ffe9ad;background:linear-gradient(135deg,#fff1c1,#e9bc55 40%,#b9862a 65%,#f6da8c);box-shadow:inset 0 1px #fff,0 8px 24px #d9a44166}
+button::after,.tombol::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffffb0,transparent);transform:skewX(-20deg);transition:left .6s}
+button:hover,.tombol:hover{transform:translateY(-2px);box-shadow:inset 0 1px #fff8,0 14px 32px #d9a44180}
+button:hover::after,.tombol:hover::after{left:130%}
+button:active,.tombol:active{transform:translateY(1px)}
+#filter{display:flex;gap:10px;flex-wrap:wrap}
+.daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:start;margin-top:24px}
+details{padding:22px;border-radius:18px}
+summary{cursor:pointer}
+.tek{font-weight:800;color:#ffd877}
+[hidden]{display:none}
+input,textarea{width:100%;font:inherit;color:#fff;padding:12px 16px;margin-bottom:14px;border-radius:14px;border:1px solid var(--garis);background:#00000033}
+:focus-visible{outline:3px solid #ffd877;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}html{scroll-behavior:auto}}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.6rem}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;background:linear-gradient(90deg,#fff1c1,#b9862a);transform-origin:left;transform:scaleX(0)}
+nav a{text-decoration:none;background:linear-gradient(#ffd877,#ffd877) left bottom/0 1px no-repeat;transition:background-size .3s}
+nav a:hover{background-size:100% 1px}
+details{transition:translate .3s,border-color .3s;background-image:radial-gradient(240px circle at var(--x,-300px) var(--y,-300px),#ffffff26,transparent 70%)}
+details:hover{translate:0 -6px;border-color:#ffd877}
+details[open]>:not(summary){animation:muncul .4s ease}
+input,textarea{transition:border-color .3s,box-shadow .3s}
+input:focus,textarea:focus{border-color:#ffd877;box-shadow:0 0 0 4px #ffd87733}
+.riak{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff9;pointer-events:none;animation:riak .6s ease-out forwards}
+.gulir{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.gulir.tampil{opacity:1;transform:none}
+@keyframes muncul{from{opacity:0;transform:translateY(-8px)}}
+@keyframes riak{to{transform:scale(14);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.gulir{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+<nav><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a><a href="#" id="tema">Ganti tema</a></nav>
+<section>
+<h1>{{NAMA}}</h1>
+<p>Membangun website dan aplikasi dari {{KOTA}}.</p>
+<a class="tombol" href="#proyek">Lihat proyek</a>
+</section>
+</header>
+<section id="proyek">
+<h2>Proyek yang pernah dikerjakan</h2>
+<div id="filter">
+<button aria-pressed="true" data-f="Semua">Semua</button>
+<button aria-pressed="false" data-f="Web">Web</button>
+<button aria-pressed="false" data-f="Aplikasi">Aplikasi</button>
+</div>
+<div class="daftar">{{PROYEK}}</div>
+</section>
+<section id="kontak">
+<h2>Kirim pesan</h2>
+<form id="form">
+<label for="nama">Nama</label><input id="nama" required>
+<label for="pesan">Pesan</label><textarea id="pesan" rows="4" required></textarea>
+<button class="tombol">Kirim lewat WhatsApp</button>
+</form>
+</section>
+<footer>{{NAMA}}, {{KOTA}}. Telepon {{TELEPON}}.</footer>
+<script>
+const $=s=>document.querySelector(s);
+$('#tema').onclick=e=>{e.preventDefault();document.body.classList.toggle('gelap')};
+$('#filter').onclick=e=>{
+  const t=e.target.closest('button');
+  const f=t&&t.dataset.f;
+  if(!f)return;
+  document.querySelectorAll('#filter button').forEach(b=>b.setAttribute('aria-pressed',b===t));
+  document.querySelectorAll('details').forEach(d=>d.hidden=f!=='Semua'&&d.dataset.k!==f);
+};
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const t=`Halo, saya ${$('#nama').value}. ${$('#pesan').value}`;
+  window.open('https://wa.me/{{WA}}?text='+encodeURIComponent(t),'_blank');
+};
+const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('tampil');io.unobserve(e.target)}
+}),{threshold:.12});
+if(!diam)document.querySelectorAll('header section,#proyek,#kontak').forEach(el=>{el.classList.add('gulir');io.observe(el)});
+const maju=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('#bar').style.transform=`scaleX(${max>0?scrollY/max:0})`;
+};
+addEventListener('scroll',maju,{passive:true});
+maju();
+document.querySelectorAll('details').forEach(d=>d.onpointermove=e=>{
+  const r=d.getBoundingClientRect();
+  d.style.setProperty('--x',e.clientX-r.left+'px');
+  d.style.setProperty('--y',e.clientY-r.top+'px');
+});
+document.querySelectorAll('button,.tombol').forEach(b=>b.addEventListener('pointerdown',e=>{
+  if(diam)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');
+  s.className='riak';
+  s.style.left=e.clientX-r.left+'px';
+  s.style.top=e.clientY-r.top+'px';
+  b.append(s);
+  setTimeout(()=>s.remove(),600);
+}));
+</script>
+</body>
+</html>
