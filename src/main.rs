@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::time::Duration;
 
-const NAMA: &str = "Nozaruddin Andhika";
+const NAMA: &str = "DIGITAL SOLUTION";
 const KOTA: &str = "Tegal, Jawa Tengah";
 const TELEPON: &str = "089665046960";
 const WA: &str = "6289665046960";
@@ -17,15 +17,24 @@ struct Proyek {
 
 // CONTOH: ganti dengan proyek asli.
 const PROYEK: &[Proyek] = &[
+    Proyek { judul: "Inventori Toko", kategori: "Desktop", ringkas: "Kelola stok barang tanpa internet.", detail: "Data barang, stok masuk dan keluar, serta laporan.", teknologi: "Rust, SQLite" },
     Proyek { judul: "Kasir Warteg", kategori: "Web", ringkas: "Catat pesanan dan hitung total.", detail: "Menu, keranjang, dan rekap penjualan harian.", teknologi: "Rust, SQLite" },
     Proyek { judul: "Katalog UMKM Tegal", kategori: "Web", ringkas: "Etalase produk usaha lokal.", detail: "Pencarian produk dan tombol pesan lewat WhatsApp.", teknologi: "HTML, CSS, JavaScript" },
     Proyek { judul: "Pengingat Jadwal", kategori: "Aplikasi", ringkas: "Pengingat tugas dari terminal.", detail: "Tambah, tandai selesai, dan simpan ke berkas.", teknologi: "Rust" },
 ];
 
+fn ikon(kategori: &str) -> &'static str {
+    match kategori {
+        "Web" => "<rect x='5' y='6' width='22' height='15' rx='2'/><path d='M2 26h28'/>",
+        "Desktop" => "<rect x='3' y='4' width='26' height='18' rx='2'/><path d='M16 22v6M10 28h12'/>",
+        _ => "<rect x='4' y='4' width='10' height='10' rx='2'/><rect x='18' y='4' width='10' height='10' rx='2'/><rect x='4' y='18' width='10' height='10' rx='2'/><rect x='18' y='18' width='10' height='10' rx='2'/>",
+    }
+}
+
 fn kartu() -> String {
     PROYEK.iter().map(|p| format!(
-        "<details data-k='{}'><summary><h3>{}</h3><p>{}</p></summary><p>{}</p><p class='tek'>{}</p></details>",
-        p.kategori, p.judul, p.ringkas, p.detail, p.teknologi
+        "<details data-k='{}'><summary><svg viewBox='0 0 32 32' aria-hidden='true'>{}</svg><h3>{}</h3><p>{}</p></summary><p>{}</p><p class='tek'>{}</p></details>",
+        p.kategori, ikon(p.kategori), p.judul, p.ringkas, p.detail, p.teknologi
     )).collect()
 }
 
