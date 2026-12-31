@@ -40,6 +40,7 @@ fn kartu() -> String {
 
 fn halaman() -> String {
     include_str!("index.html")
+        .replace("{{FOTO}}", include_str!("foto.b64"))
         .replace("{{NAMA}}", NAMA)
         .replace("{{KOTA}}", KOTA)
         .replace("{{TELEPON}}", TELEPON)
@@ -65,8 +66,12 @@ fn main() -> std::io::Result<()> {
     println!("Buka http://localhost:{port}");
     for s in server.incoming().flatten() {
         std::thread::spawn(move || {
+            use std::io::ErrorKind::{TimedOut, WouldBlock};
             if let Err(e) = layani(s) {
-                eprintln!("{e}");
+                // Browser sering membuka koneksi cadangan tanpa mengirim apa pun.
+                if !matches!(e.kind(), TimedOut | WouldBlock) {
+                    eprintln!("{e}");
+                }
             }
         });
     }
