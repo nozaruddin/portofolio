@@ -170,10 +170,31 @@ button:hover,.tombol:hover{box-shadow:0 8px 24px #c29a4b40;border-color:var(--em
 input,textarea,html.terang input,html.terang textarea{background:transparent;color:var(--teks)}
 #alur li::before,.tek,html.terang .tek{color:var(--emas)}
 .jalan li:hover{background:var(--emas);color:#000}
+.lapis{position:fixed;z-index:-1;border:1px solid #c29a4b55;border-radius:50%;pointer-events:none;translate:0 calc(var(--s,0) * var(--laju) * -1px)}
+.l1{width:46vw;aspect-ratio:1;right:-14vw;top:8vh;--laju:.12}
+.l2{width:24vw;aspect-ratio:1;left:-8vw;top:70vh;--laju:.3}
+.l3{width:14vw;aspect-ratio:1;right:6vw;top:150vh;--laju:.55}
+header{overflow:hidden}
+@media(min-width:801px){
+header section>div{translate:0 calc(var(--s,0) * .28px)}
+header .profil{translate:0 calc(var(--s,0) * .1px)}
+}
+@media(prefers-reduced-motion:reduce){.lapis,header section>div,header .profil{translate:none}}
+:root{--sinar:#c29a4b55;--sinar2:#ffffff1c}
+html.terang{--sinar:#c29a4b4d;--sinar2:#0000001a}
+body::before{display:block;content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 25%,var(--sinar),transparent 36%),radial-gradient(circle at 85% 50%,var(--sinar2),transparent 34%),radial-gradient(circle at 40% 92%,var(--sinar),transparent 38%),var(--dasar)}
+.profil,details,#layanan li,#alur li,.jalan li,html.terang .profil,html.terang details,html.terang #layanan li,html.terang #alur li{background-color:transparent;background-image:linear-gradient(135deg,#ffffff1f,#ffffff08);border:1px solid #ffffff30;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px #ffffff38,0 18px 40px #0006}
+html.terang .profil,html.terang details,html.terang #layanan li,html.terang #alur li,html.terang .jalan li{background-image:linear-gradient(135deg,#ffffffb3,#ffffff4d);border-color:#00000017;box-shadow:inset 0 1px #fff,0 18px 40px #0000001a}
+details,html.terang details{background-image:radial-gradient(240px circle at var(--x,-300px) var(--y,-300px),#c29a4b33,transparent 70%),linear-gradient(135deg,#ffffff1f,#ffffff08)}
+html.terang details{background-image:radial-gradient(240px circle at var(--x,-300px) var(--y,-300px),#c29a4b33,transparent 70%),linear-gradient(135deg,#ffffffb3,#ffffff4d)}
+.jalan li:hover,html.terang .jalan li:hover{background:var(--emas);color:#000}
+#layanan li:hover,#alur li:hover,details:hover,html.terang #layanan li:hover,html.terang #alur li:hover,html.terang details:hover{border-color:var(--emas)}
+body{background:transparent}
 </style>
 </head>
 <body>
 <div id="bar"></div>
+<div class="lapis l1" aria-hidden="true"></div><div class="lapis l2" aria-hidden="true"></div><div class="lapis l3" aria-hidden="true"></div>
 <nav><b>{{NAMA}}</b><span><a href="#layanan">Layanan</a><a href="#alur">Alur kerja</a><a href="#teknologi">Teknologi</a><a href="#proyek">Project</a><a href="#kontak">Kontak</a><button type="button" id="tema">Dark</button></span></nav>
 <header>
 <section>
@@ -262,6 +283,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.05});
 if(!diam)document.querySelectorAll('header section,#layanan,#teknologi,#proyek,#alur,#kontak').forEach(el=>{el.classList.add('gulir');io.observe(el)});
 const maju=()=>{
+  if(!diam)document.documentElement.style.setProperty('--s',scrollY);
   const max=document.documentElement.scrollHeight-innerHeight;
   $('#bar').style.transform=`scaleX(${max>0?scrollY/max:0})`;
 };
