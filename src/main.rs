@@ -18,7 +18,7 @@ struct Proyek {
 // CONTOH: ganti dengan proyek asli.
 const PROYEK: &[Proyek] = &[
     Proyek { judul: "Inventori & Kasir Minimarket", kategori: "Desktop", ringkas: "Aplikasi desktop kelola stok dan transaksi.", detail: "Data barang, stok masuk dan keluar, transaksi penjualan, barcode scanner, printer struk serta laporan.", teknologi: "Rust, SQLite" },
-    Proyek { judul: "Kasir Warteg", kategori: "Web", ringkas: "Catat pesanan dan hitung total.", detail: "Menu, keranjang, dan rekap penjualan harian.", teknologi: "Rust, SQLite" },
+    Proyek { judul: "Sistem Informasi Presensi Pegawai", kategori: "Web", ringkas: "Presensi pegawai dengan foto selfie dan GPS.", detail: "Data pegawai, absen masuk dan pulang, foto selfie, validasi lokasi GPS, pengajuan izin dan cuti, serta rekap laporan kehadiran.", teknologi: "Rust, SQLite" },
     Proyek { judul: "Katalog UMKM Tegal", kategori: "Web", ringkas: "Etalase produk usaha lokal.", detail: "Pencarian produk dan tombol pesan lewat WhatsApp.", teknologi: "HTML, CSS, JavaScript" },
     Proyek { judul: "Pengingat Jadwal", kategori: "Aplikasi", ringkas: "Pengingat tugas dari terminal.", detail: "Tambah, tandai selesai, dan simpan ke berkas.", teknologi: "Rust" },
 ];
